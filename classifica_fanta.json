@@ -1937,6 +1937,39 @@
      "dettaglio": []
     }
    ]
+  },
+  {
+   "team": "Swimming-bulls",
+   "manager": "Andrea Bordoni",
+   "pts": 0,
+   "iscrizione": "2026-11-27",
+   "atleti": [
+    {
+     "nome": "Martelli Daria",
+     "pts": 0,
+     "dettaglio": []
+    },
+    {
+     "nome": "Sena Lucia",
+     "pts": 0,
+     "dettaglio": []
+    },
+    {
+     "nome": "Brambilla Mauro",
+     "pts": 0,
+     "dettaglio": []
+    },
+    {
+     "nome": "Pandolfi Maria",
+     "pts": 0,
+     "dettaglio": []
+    },
+    {
+     "nome": "Alessandrello Federico",
+     "pts": 0,
+     "dettaglio": []
+    }
+   ]
   }
  ],
  "_garePubblicate": [
