@@ -264,7 +264,7 @@ input:focus{border-color:var(--p3);box-shadow:0 0 0 3px rgba(42,168,204,0.15);}
       <div class="status-box" id="status1"></div>
 
       <!-- Config GitHub -->
-      <div style="margin-top:24px;border-top:1px solid rgba(255,255,255,0.6);padding-top:18px;">
+      <div style="display:none;margin-top:24px;border-top:1px solid rgba(255,255,255,0.6);padding-top:18px;">
         <button class="config-toggle" onclick="toggleConfig()">⚙️ Configurazione GitHub <span id="config-arrow">▼</span></button>
         <div id="config-panel" style="display:none;margin-top:16px;">
           <div class="config-row">
@@ -274,6 +274,7 @@ input:focus{border-color:var(--p3);box-shadow:0 0 0 3px rgba(42,168,204,0.15);}
             </div>
           </div>
           <p style="font-size:12px;color:var(--tlight);margin-top:-8px;">🔒 Il token viene ricordato solo su questo browser. Per toglierlo, svuota il campo.</p>
+          <p id="gh-token-stato" style="font-size:12px;margin-top:-4px;"></p>
         </div>
       </div>
     </div>
@@ -422,7 +423,23 @@ input:focus{border-color:var(--p3);box-shadow:0 0 0 3px rgba(42,168,204,0.15);}
 
 <script>
 // CONFIG
-const ADMIN_PASSWORD = "melzo2026";
+// Le scritture su GitHub passano da /api/gh (funzione server su Vercel con il token e la password)
+const _fetchOriginale = window.fetch.bind(window);
+window.fetch = function(url, opts){
+  try{
+    const base = "https://api.github.com/repos/" + "fantamastermelzo/fanta" + "/contents/";
+    if(typeof url === "string" && url.startsWith(base) && opts && opts.headers && opts.headers.Authorization){
+      const path = url.slice(base.length).split("?")[0];
+      const o = Object.assign({}, opts);
+      o.headers = Object.assign({}, opts.headers);
+      delete o.headers.Authorization;
+      let pw = ""; try{ pw = sessionStorage.getItem("fanta_admin_pw") || ""; }catch(e){}
+      o.headers["X-Admin-Password"] = pw;
+      return _fetchOriginale("/api/gh?path=" + encodeURIComponent(path), o);
+    }
+  }catch(e){}
+  return _fetchOriginale(url, opts);
+};
 const GITHUB_REPO = "fantamastermelzo/fanta";
 const GITHUB_FILE = "classifica_fanta.json";
 const GITHUB_RECORDS_FILE = "records_individuali.json";
@@ -839,7 +856,7 @@ function applicaBonus(){
 }
 
 async function pubblicaManuale(){
-  const token = document.getElementById("gh-token").value.trim();
+  const token = "server"; // il token vero sta su Vercel, non nel browser
   if(!token){
     document.getElementById("config-panel").style.display = "block";
     showStatus("status-man2","⚠️ Inserisci il GitHub Token nella sezione configurazione (Passo 1).","error");
@@ -1102,26 +1119,21 @@ function applicaPresenzeTutti(){
 }
 
 // ========== LOGIN ==========
-function doLogin(){
+async function doLogin(){
   const p = document.getElementById("pwd-input").value;
-  if(p === ADMIN_PASSWORD){
-    document.getElementById("login-screen").style.display = "none";
-    document.getElementById("main-app").style.display = "block";
-    // Mostra config aperta la prima volta
-    document.getElementById("config-panel").style.display = "block";
-    document.getElementById("config-arrow").textContent = "▲";
-    try{
-      const tk=localStorage.getItem("fanta_gh_token");
-      const inp=document.getElementById("gh-token");
-      if(tk){ inp.value=tk; document.getElementById("config-panel").style.display="none"; document.getElementById("config-arrow").textContent="▼"; }
-      inp.addEventListener("change",()=>{ try{ const v=inp.value.trim(); if(v) localStorage.setItem("fanta_gh_token",v); else localStorage.removeItem("fanta_gh_token"); }catch(e){} });
-    }catch(e){}
-    loadClassifica();
-    loadRecords();
-    loadRecordsStaffetta();
-  } else {
-    showStatus("login-error","❌ Password errata.","error");
+  try{
+    const r = await _fetchOriginale("/api/gh?check=1", {headers:{"X-Admin-Password":p}, cache:"no-store"});
+    if(r.status === 401){ showStatus("login-error","❌ Password errata.","error"); return; }
+    if(!r.ok){ const j = await r.json().catch(()=>({})); showStatus("login-error","❌ "+(j.message||"Server non raggiungibile: controlla la configurazione su Vercel."),"error"); return; }
+  }catch(e){
+    showStatus("login-error","❌ Server non raggiungibile.","error"); return;
   }
+  try{ sessionStorage.setItem("fanta_admin_pw", p); }catch(e){}
+  document.getElementById("login-screen").style.display = "none";
+  document.getElementById("main-app").style.display = "block";
+  loadClassifica();
+  loadRecords();
+  loadRecordsStaffetta();
 }
 
 // ========== CLASSIFICA ==========
@@ -1129,10 +1141,8 @@ function doLogin(){
 // non passa dalla CDN di raw.githubusercontent.com che può restituire contenuti vecchi
 // di alcuni minuti dopo una pubblicazione, causando la "perdita" di gare appena caricate).
 async function fetchGithubJson(path){
-  const token = (document.getElementById("gh-token")?.value || "").trim();
   try {
     const headers = {"Accept":"application/vnd.github.v3.raw"};
-    if(token) headers["Authorization"] = `token ${token}`;
     const r = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${path}?ref=main&_=${Date.now()}`, {headers, cache:"no-store"});
     if(!r.ok) throw new Error(`GitHub API ${r.status}`);
     return await r.json();
@@ -2117,7 +2127,7 @@ function renderProposteRecord(){
 // Pubblica su GitHub solo le proposte di record confermate (checkbox selezionate).
 // Le proposte individuali vanno in records_individuali.json, quelle di staffetta in records_staffette.json.
 async function pubblicaRecord(){
-  const token = document.getElementById("gh-token").value.trim();
+  const token = "server"; // il token vero sta su Vercel, non nel browser
   if(!token){
     document.getElementById("config-panel").style.display = "block";
     showStatus("status-record","⚠️ Inserisci il GitHub Token nella sezione configurazione (Passo 1).","error");
@@ -2236,7 +2246,7 @@ function updateClassificaPreview(){
 
 // ========== PUBBLICA ==========
 async function publishResults(){
-  const token = document.getElementById("gh-token").value.trim();
+  const token = "server"; // il token vero sta su Vercel, non nel browser
   if(!token){
     document.getElementById("config-panel").style.display = "block";
     document.getElementById("config-arrow").textContent = "▲";
