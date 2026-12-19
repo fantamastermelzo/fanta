@@ -200,12 +200,12 @@
   {
    "team": "Real Pupazzi",
    "manager": "Alessandro Leoni",
-   "pts": 589.0,
+   "pts": 603.1,
    "iscrizione": "2026-11-12",
    "atleti": [
     {
      "nome": "Mercati Gherardo",
-     "pts": 589.0,
+     "pts": 603.1,
      "dettaglio": [
       {
        "gara": "100 Stile Libero · Gonzaga Lodi",
@@ -387,6 +387,70 @@
        "gara": "Stacanovista · Parabiago",
        "tipo": "stacanovista",
        "data": "29/11/2026",
+       "puntiFIN": 0,
+       "bonusIndividuale": 0,
+       "bonusStaffetta": 0,
+       "bonusRecordCategoria": 0,
+       "bonusRecordAssoluto": 0,
+       "bonusPodio": 0,
+       "bonusStacanovista": 5,
+       "malusSqualifica": 0,
+       "bonusAltro": 0,
+       "note": "Stacanovista (3 gare)",
+       "totaleGara": 5
+      },
+      {
+       "gara": "100 Farfalla · Bolzano",
+       "tipo": "individuale",
+       "data": "28/11/2026",
+       "puntiFIN": 41.4,
+       "bonusIndividuale": 10,
+       "bonusStaffetta": 0,
+       "bonusRecordCategoria": 0,
+       "bonusRecordAssoluto": 0,
+       "bonusPodio": 50,
+       "bonusStacanovista": 0,
+       "malusSqualifica": 0,
+       "bonusAltro": 0,
+       "note": "",
+       "totaleGara": 101.4
+      },
+      {
+       "gara": "100 Misti · Bolzano",
+       "tipo": "individuale",
+       "data": "28/11/2026",
+       "puntiFIN": 50.3,
+       "bonusIndividuale": 10,
+       "bonusStaffetta": 0,
+       "bonusRecordCategoria": 0,
+       "bonusRecordAssoluto": 0,
+       "bonusPodio": 50,
+       "bonusStacanovista": 0,
+       "malusSqualifica": 0,
+       "bonusAltro": 0,
+       "note": "",
+       "totaleGara": 110.3
+      },
+      {
+       "gara": "200 Misti · Bolzano",
+       "tipo": "individuale",
+       "data": "28/11/2026",
+       "puntiFIN": 50.5,
+       "bonusIndividuale": 10,
+       "bonusStaffetta": 0,
+       "bonusRecordCategoria": 0,
+       "bonusRecordAssoluto": 0,
+       "bonusPodio": 50,
+       "bonusStacanovista": 0,
+       "malusSqualifica": 0,
+       "bonusAltro": 0,
+       "note": "",
+       "totaleGara": 110.5
+      },
+      {
+       "gara": "Stacanovista · Bolzano",
+       "tipo": "stacanovista",
+       "data": "28/11/2026",
        "puntiFIN": 0,
        "bonusIndividuale": 0,
        "bonusStaffetta": 0,
@@ -2089,6 +2153,11 @@
    "id": "parabiago — 6 gare individuali (referto multi-specialità)|29 novembre 2026|individuale|Dotti Valter:0'47\"14:OK,Dotti Valter:3'40\"22:OK,Mainetti Giovanni:-:OK,Mainetti Giovanni:0'39\"64:OK,Mainetti Giovanni:0'51\"46:OK,Mainetti Giovanni:1'54\"80:OK,Mercati Gherardo:-:OK,Mercati Gherardo:1'54\"62:OK,Mercati Gherardo:11'47\"88:OK,Mercati Gherardo:2'58\"72:OK",
    "gara": "Parabiago",
    "data": "29/11/2026"
+  },
+  {
+   "id": "bolzano — 4 gare individuali (referto multi-specialità)|28 novembre 2026|individuale|Mercati Gherardo:-:OK,Mercati Gherardo:3'03\"13:OK,Mercati Gherardo:4'47\"22:OK,Mercati Gherardo:7'36\"24:OK",
+   "gara": "Bolzano",
+   "data": "28/11/2026"
   }
  ]
 }

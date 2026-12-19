@@ -1699,6 +1699,7 @@ function convertiVediRisultati(text){
   const idxH = lines.findIndex(l => /^RISULTATI\s*[·•]/i.test(l));
   let titolo = head;
   for(let i = idxH+1; i < lines.length && !/^Pos\.?\s+Atleta/i.test(lines[i]) && i < idxH+4; i++){ if(lines[i] && lines[i] !== "×") titolo += " " + lines[i]; }
+  titolo = titolo.replace(/[×✕✖]/g," ").replace(/\s+/g," ").trim();
   const mData = titolo.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
   const MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
   const dataTxt = mData ? `${parseInt(mData[1])} ${MESI[parseInt(mData[2])-1]} ${mData[3]}` : "";
