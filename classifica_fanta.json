@@ -200,12 +200,12 @@
   {
    "team": "Real Pupazzi",
    "manager": "Alessandro Leoni",
-   "pts": 569.2,
+   "pts": 589.0,
    "iscrizione": "2026-11-12",
    "atleti": [
     {
      "nome": "Mercati Gherardo",
-     "pts": 569.2,
+     "pts": 589.0,
      "dettaglio": [
       {
        "gara": "100 Stile Libero · Gonzaga Lodi",
@@ -323,6 +323,70 @@
        "gara": "Stacanovista · De Akker",
        "tipo": "stacanovista",
        "data": "15/11/2026",
+       "puntiFIN": 0,
+       "bonusIndividuale": 0,
+       "bonusStaffetta": 0,
+       "bonusRecordCategoria": 0,
+       "bonusRecordAssoluto": 0,
+       "bonusPodio": 0,
+       "bonusStacanovista": 5,
+       "malusSqualifica": 0,
+       "bonusAltro": 0,
+       "note": "Stacanovista (3 gare)",
+       "totaleGara": 5
+      },
+      {
+       "gara": "100 Dorso · Parabiago",
+       "tipo": "individuale",
+       "data": "29/11/2026",
+       "puntiFIN": 55.1,
+       "bonusIndividuale": 10,
+       "bonusStaffetta": 0,
+       "bonusRecordCategoria": 0,
+       "bonusRecordAssoluto": 0,
+       "bonusPodio": 50,
+       "bonusStacanovista": 0,
+       "malusSqualifica": 0,
+       "bonusAltro": 0,
+       "note": "",
+       "totaleGara": 115.1
+      },
+      {
+       "gara": "50 Rana · Parabiago",
+       "tipo": "individuale",
+       "data": "29/11/2026",
+       "puntiFIN": 40.2,
+       "bonusIndividuale": 10,
+       "bonusStaffetta": 0,
+       "bonusRecordCategoria": 0,
+       "bonusRecordAssoluto": 0,
+       "bonusPodio": 50,
+       "bonusStacanovista": 0,
+       "malusSqualifica": 0,
+       "bonusAltro": 0,
+       "note": "",
+       "totaleGara": 100.2
+      },
+      {
+       "gara": "200 Farfalla · Parabiago",
+       "tipo": "individuale",
+       "data": "29/11/2026",
+       "puntiFIN": 40.2,
+       "bonusIndividuale": 10,
+       "bonusStaffetta": 0,
+       "bonusRecordCategoria": 0,
+       "bonusRecordAssoluto": 0,
+       "bonusPodio": 50,
+       "bonusStacanovista": 0,
+       "malusSqualifica": 0,
+       "bonusAltro": 0,
+       "note": "",
+       "totaleGara": 100.2
+      },
+      {
+       "gara": "Stacanovista · Parabiago",
+       "tipo": "stacanovista",
+       "data": "29/11/2026",
        "puntiFIN": 0,
        "bonusIndividuale": 0,
        "bonusStaffetta": 0,
@@ -1697,7 +1761,7 @@
     },
     {
      "nome": "De Gaspari Emilia",
-     "pts": 0,
+     "pts": 0.0,
      "dettaglio": []
     },
     {
@@ -1791,17 +1855,17 @@
     },
     {
      "nome": "Bitto Alessandro",
-     "pts": 0,
+     "pts": 0.0,
      "dettaglio": []
     },
     {
      "nome": "Azin Claudio",
-     "pts": 0,
+     "pts": 0.0,
      "dettaglio": []
     },
     {
      "nome": "Broccolino Filippo",
-     "pts": 0,
+     "pts": 0.0,
      "dettaglio": []
     }
    ]
@@ -1862,7 +1926,7 @@
     },
     {
      "nome": "Broccolino Filippo",
-     "pts": 0,
+     "pts": 0.0,
      "dettaglio": []
     },
     {
@@ -1941,32 +2005,32 @@
   {
    "team": "Swimming-bulls",
    "manager": "Andrea Bordoni",
-   "pts": 0,
+   "pts": 0.0,
    "iscrizione": "2026-11-27",
    "atleti": [
     {
      "nome": "Martelli Daria",
-     "pts": 0,
+     "pts": 0.0,
      "dettaglio": []
     },
     {
      "nome": "Sena Lucia",
-     "pts": 0,
+     "pts": 0.0,
      "dettaglio": []
     },
     {
      "nome": "Brambilla Mauro",
-     "pts": 0,
+     "pts": 0.0,
      "dettaglio": []
     },
     {
      "nome": "Pandolfi Maria",
-     "pts": 0,
+     "pts": 0.0,
      "dettaglio": []
     },
     {
      "nome": "Alessandrello Federico",
-     "pts": 0,
+     "pts": 0.0,
      "dettaglio": []
     }
    ]
@@ -1974,32 +2038,32 @@
   {
    "team": "Olive Ascolane",
    "manager": "Selene Bottari",
-   "pts": 0,
+   "pts": 0.0,
    "iscrizione": "2026-12-12",
    "atleti": [
     {
      "nome": "Brambilla Mauro",
-     "pts": 0,
+     "pts": 0.0,
      "dettaglio": []
     },
     {
      "nome": "Sena Lucia",
-     "pts": 0,
+     "pts": 0.0,
      "dettaglio": []
     },
     {
      "nome": "Brambilla Cecilia",
-     "pts": 0,
+     "pts": 0.0,
      "dettaglio": []
     },
     {
      "nome": "Pirola Alessandro",
-     "pts": 0,
+     "pts": 0.0,
      "dettaglio": []
     },
     {
      "nome": "Arioli Angelo",
-     "pts": 0,
+     "pts": 0.0,
      "dettaglio": []
     }
    ]
@@ -2020,6 +2084,11 @@
    "id": "manuale-de-akker",
    "gara": "De Akker",
    "data": "da verificare"
+  },
+  {
+   "id": "parabiago — 6 gare individuali (referto multi-specialità)|29 novembre 2026|individuale|Dotti Valter:0'47\"14:OK,Dotti Valter:3'40\"22:OK,Mainetti Giovanni:-:OK,Mainetti Giovanni:0'39\"64:OK,Mainetti Giovanni:0'51\"46:OK,Mainetti Giovanni:1'54\"80:OK,Mercati Gherardo:-:OK,Mercati Gherardo:1'54\"62:OK,Mercati Gherardo:11'47\"88:OK,Mercati Gherardo:2'58\"72:OK",
+   "gara": "Parabiago",
+   "data": "29/11/2026"
   }
  ]
 }

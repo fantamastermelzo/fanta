@@ -1301,6 +1301,7 @@ async function handleFile(file){
     }
 
     document.getElementById("loading1-text").textContent = "Analisi atleti Master Melzo...";
+    if(isFormatoVediRisultati(fullText)) fullText = convertiVediRisultati(fullText);
     if(isFormatoRegionale(fullText)){
       parseResultsRegionaleFlow(fullText, file.name);
     } else {
@@ -1661,6 +1662,66 @@ const REGIONALE_ROW_RE = /^(\d+|np|sq)\s+(.+?)\s+([mf])\s+([A-Za-z]{1,2}\d{2})\s
 const ALIAS_NOMI_REFERTO = { "dotti walter": "dotti valter umberto" };
 const STROKE_NAME = {DO:"Dorso", FA:"Farfalla", RA:"Rana", SL:"Stile Libero", MX:"Misti"};
 
+// ========== FORMATO "VEDI RISULTATI" (pagina risultati del sito del club, salvata in PDF) ==========
+// Layout: titolo "RISULTATI · <gara> · <data> · VASCA 25 M", poi per ogni specialità un'intestazione
+// ("50 stile libero") seguita da righe "1° Cognome [Nome] M75 0'39"64 751,00". Non c'è il sesso (si ricava dal
+// listone) e il cognome può comparire senza nome. Viene convertito nel formato "regionale" già gestito.
+const ATLETE_DONNE = ["Bottari Selene","Pitalieri Francesca","Ferrari Bravo Cristina","Sena Lucia","Galiano Ilaria","Somigliana Anna","Floris Cristina","Broccolino Susanna","Beretta Alice","Bignami Greta","Bartolotta Aurora","Colombo Lucia","Ferri Caterina","Patti Alessia","Vassenna Virginia","Brambilla Cecilia","Rovida Maria Cristina","Martelli Daria","Mombello Rita","Naborri Annamaria","Migliazza Anna","Dossena Fabiana","Baldo Veronica","De Gaspari Emilia","Scala Sandra","Barbic Franca","Pandolfi Maria","Pirola Anna"];
+const VR_SPEC_RE = /^(\d{2,4})\s*(stile\s+libero|dorso|rana|farfalla|misti)\s*$/i;
+const VR_ROW_RE = /^(\d+\s*°|np|sq)\s+(.+?)\s+([A-Za-z]{1,2}\d{2})(?:\s+(\d+'\d{2}"\d+|\d{1,2}"\d{2}))?(?:\s+(\d+,\d+))?(?:\s+(RC|RA))?\s*$/i;
+
+function normalizzaVirgolette(t){ return t.replace(/[′’‘]/g,"'").replace(/[″”“]/g,'"'); }
+
+function isFormatoVediRisultati(text){
+  const t = normalizzaVirgolette(text);
+  if(!/RISULTATI\s*[·•]/i.test(t) || !/Pos\.?\s+Atleta\s+Cat/i.test(t)) return false;
+  let spec = 0, righe = 0;
+  t.split("\n").forEach(l => { l = l.trim(); if(VR_SPEC_RE.test(l)) spec++; else if(VR_ROW_RE.test(l)) righe++; });
+  return spec >= 1 && righe >= 1;
+}
+
+function sessoDaListone(nomeRiga){
+  const parts = nomeRiga.toLowerCase().trim().split(/\s+/);
+  const cand = ATLETI.filter(a => a.toLowerCase().split(" ")[0] === parts[0]).filter(a => {
+    if(parts.length === 1) return true;
+    const na = a.toLowerCase().split(" ").slice(1);
+    return parts.slice(1).some(n => na.includes(n));
+  });
+  const a = cand.length === 1 ? cand[0] : null;
+  return (a && ATLETE_DONNE.includes(a)) ? "f" : "m";
+}
+
+function convertiVediRisultati(text){
+  const t = normalizzaVirgolette(text);
+  const lines = t.split("\n").map(l => l.trim());
+  const head = lines.find(l => /^RISULTATI\s*[·•]/i.test(l)) || "";
+  // il titolo può andare a capo: unisco le righe fino alla prima riga "Pos. Atleta"
+  const idxH = lines.findIndex(l => /^RISULTATI\s*[·•]/i.test(l));
+  let titolo = head;
+  for(let i = idxH+1; i < lines.length && !/^Pos\.?\s+Atleta/i.test(lines[i]) && i < idxH+4; i++){ if(lines[i] && lines[i] !== "×") titolo += " " + lines[i]; }
+  const mData = titolo.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  const MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+  const dataTxt = mData ? `${parseInt(mData[1])} ${MESI[parseInt(mData[2])-1]} ${mData[3]}` : "";
+  let nomeGara = (titolo.replace(/^RISULTATI\s*[·•]\s*/i,"").split(/\s*[·•]\s*/)[0] || "Gara").trim();
+  const dopoTrattino = nomeGara.split(/\s+-\s+/);
+  if(dopoTrattino.length > 1) nomeGara = dopoTrattino[dopoTrattino.length-1].trim();
+  nomeGara = nomeGara.toLowerCase().replace(/(^|\s)([a-zà-ÿ])/g, (m,a,b) => a + b.toUpperCase());
+  const SIG = {"stile libero":"SL", dorso:"DO", rana:"RA", farfalla:"FA", misti:"MX"};
+  const out = ["§SOLO_REFERTO§", `Risultati e Record dopo ${nomeGara} ${dataTxt}`];
+  let spec = null;
+  for(const l of lines){
+    const ms = l.match(VR_SPEC_RE);
+    if(ms){ spec = ms[1] + SIG[ms[2].toLowerCase().replace(/\s+/g," ")]; continue; }
+    if(!spec) continue;
+    const mr = l.match(VR_ROW_RE);
+    if(!mr) continue;
+    const [, posRaw, nome, cat, tempo, punti, rec] = mr;
+    const pos = /^\d/.test(posRaw) ? parseInt(posRaw) : posRaw.toLowerCase();
+    out.push(`${pos} ${nome.trim()} ${sessoDaListone(nome)} ${cat} ${spec}${tempo ? " "+tempo : ""}${punti ? " "+punti : ""}${rec ? " record sociale" : ""}`);
+  }
+  return out.join("\n");
+}
+
 function isFormatoRegionale(text){
   const lines = text.split("\n");
   let matches = 0;
@@ -1699,6 +1760,8 @@ function parseResultsRegionale(text, filename){
   const trovati = [];
   const nonAbbinati = [];
   const proposteRecord = [];
+  // Pagina "Vedi risultati": i record sociali sono già indicati dal sito (RC/RA), non si confronta con le tabelle del repo
+  const soloReferto = text.includes("§SOLO_REFERTO§");
 
   for(const rawLine of lines){
     const line = rawLine.trim();
@@ -1724,7 +1787,12 @@ function parseResultsRegionale(text, filename){
     nomeNorm = ALIAS_NOMI_REFERTO[nomeNorm] || nomeNorm; // refusi noti nei referti (es. Walter/Valter)
     const partsRow = nomeNorm.split(" ");
     let atleta = null;
+    if(partsRow.length === 1){ // solo cognome (es. pagina "Vedi risultati"): ok se è unico nel listone
+      const cand = atletiLower.filter(a => a.parts[0] === partsRow[0]);
+      if(cand.length === 1) atleta = cand[0];
+    }
     for(const a of atletiLower){
+      if(atleta) break;
       if(a.parts[0] !== partsRow[0]) continue; // cognome deve combaciare
       const nomiA = a.parts.slice(1), nomiR = partsRow.slice(1);
       const nomeMatch = nomiR.some(n => nomiA.includes(n)) || nomiA.some(n => nomiR.includes(n));
@@ -1763,7 +1831,7 @@ function parseResultsRegionale(text, filename){
     const ptsMalus = nonValido ? PTS.squalifica : 0;
 
     let ptsRecord = 0, labelRecord = null;
-    if(!nonValido && eventCode && EVENT_CODES.includes(eventCode) && secArrivo != null){
+    if(!soloReferto && !nonValido && eventCode && EVENT_CODES.includes(eventCode) && secArrivo != null){
       const check = checkRecordClub(eventCode, genere, categoria, secArrivo);
       ptsRecord = check.ptsRecord;
       labelRecord = check.labelRecord;
