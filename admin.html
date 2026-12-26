@@ -338,6 +338,18 @@ input:focus{border-color:var(--p3);box-shadow:0 0 0 3px rgba(42,168,204,0.15);}
   <!-- PANNELLO 4: MODIFICA MANUALE -->
   <div class="panel" id="panel4">
 
+    <!-- MERCATO -->
+    <div class="glass">
+      <div class="sec-title">MER<span>CATO</span></div>
+      <div class="sec-bar"></div>
+      <p style="font-size:14px;color:var(--tmid);margin-bottom:16px;line-height:1.6;">
+        Carica le richieste di cambio inviate dai manager (foglio "Mercato"). Ogni richiesta si applica con un clic: l'atleta svincolato resta in squadra con i suoi punti fermi, il nuovo parte da zero e conta dalle gare successive al giorno del cambio. <strong>Applica il mercato prima di pubblicare nuove gare.</strong>
+      </p>
+      <button class="btn btn-primary" onclick="caricaMercato()" id="mercato-load-btn">🔄 Carica richieste</button>
+      <div class="status-box" id="status-mercato"></div>
+      <div id="mercato-lista" style="margin-top:16px;"></div>
+    </div>
+
     <!-- IMPORT PRESENZE (Fedeltà al Cloro automatica) -->
     <div class="glass">
       <div class="sec-title">FEDELT&Agrave; AL <span>CLORO</span></div>
@@ -454,7 +466,7 @@ const ATLETI = [
   "Azin Claudio","Baldo Veronica","Barbic Franca","Bartolotta Aurora",
   "Beretta Alice","Bignami Greta","Bissi Luigi","Bitto Alessandro",
   "Bonomi Mattia","Bordoni Andrea","Bottari Ciro","Bottari Giuseppe",
-  "Bottari Jacopo","Bottari Selene","Botteghi Alessio","Brambilla Cecilia",
+  "Bottari Jacopo","Bottari Selene","Botteghi Alessio","Brambilla Cecilia","Ceriani Paolo","Balicchia Filippo",
   "Brambilla Mauro","Broccolino Filippo","Broccolino Marco","Broccolino Susanna",
   "Campari Fulvio","Colombo Lucia","Crespi Enrico","De Gaspari Emilia",
   "Dossena Fabiana","Dotti Valter","Facchinetti Pierpaolo","Ferrari Bravo Cristina",
@@ -1068,6 +1080,8 @@ function applicaPresenzeTutti(){
 
   classificaData.classifica.forEach(team => {
     team.atleti.forEach(a => {
+      if(a.svincolato) return; // atleta svincolato a mercato: punti fermi
+      const limiteIscr = a.dal || team.iscrizione;
       const nA = a.nome.toLowerCase().trim();
       const risultato = presenzeResults.find(r => r.matched.toLowerCase().trim() === nA);
       if(!risultato) return;
@@ -1077,8 +1091,8 @@ function applicaPresenzeTutti(){
       // così ricaricare il file aggiornato sostituisce il valore invece di sommarlo.
       a.dettaglio = a.dettaglio.filter(d => d.tipo !== "fedelta");
 
-      const blocchiValidi = (risultato.dateBlocchi||[]).filter(d => !team.iscrizione || d > team.iscrizione).length;
-      const malusValidi = (risultato.dateMalus||[]).filter(d => !team.iscrizione || d > team.iscrizione).length;
+      const blocchiValidi = (risultato.dateBlocchi||[]).filter(d => !limiteIscr || d > limiteIscr).length;
+      const malusValidi = (risultato.dateMalus||[]).filter(d => !limiteIscr || d > limiteIscr).length;
       const ptsFedelta = (blocchiValidi - malusValidi) * 10;
       if(ptsFedelta !== 0){
         a.dettaglio.push({
@@ -2030,6 +2044,17 @@ function garaContaPerSquadra(team, dataRiga){
   return dg.getTime() > lim.getTime();
 }
 
+// Mercato: un atleta entrato a mercato ("dal") porta punti solo dalle gare successive a quel giorno;
+// un atleta svincolato ("fino") conserva i punti delle gare fino a quel giorno compreso.
+function atletaConta(atleta, dataRiga){
+  if(!atleta.dal && !atleta.fino) return true;
+  const dg = parseDataGara(dataRiga);
+  if(!dg) return true;
+  if(atleta.dal){ const l = parseDataGara(atleta.dal); if(l && dg.getTime() <= l.getTime()) return false; }
+  if(atleta.fino){ const l = parseDataGara(atleta.fino); if(l && dg.getTime() > l.getTime()) return false; }
+  return true;
+}
+
 function aggiornaPunti(){
   if(!classificaData) return;
   dateNonRiconosciute = false;
@@ -2041,6 +2066,7 @@ function aggiornaPunti(){
     classificaData.classifica.forEach(team => {
       if(!garaContaPerSquadra(team, dataRiga)) return; // squadra iscritta dopo questa gara
       team.atleti.forEach(atleta => {
+        if(!atletaConta(atleta, dataRiga)) return; // atleta entrato dopo / svincolato prima di questa gara
         const nA = atleta.nome.toLowerCase().trim();
         const nR = r.nome.toLowerCase().trim();
         const partsA = nA.split(" ");
@@ -2314,6 +2340,108 @@ function updateClassificaPreview(){
 }
 
 // ========== PUBBLICA ==========
+
+// ========== MERCATO ==========
+const MERCATO_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfDrSfU49ShRzvMbhxtxORkLkySz8swXQblUYQGx28-aFafysmWTVX-7IWFH6nfcU/exec";
+let mercatoRichieste = [];
+
+function mercatoJsonp(params){
+  return new Promise((resolve, reject) => {
+    const cb = "mkcb" + Date.now() + Math.floor(Math.random()*1000);
+    const sc = document.createElement("script");
+    const timer = setTimeout(() => { cleanup(); reject(new Error("Nessuna risposta dallo script Google (timeout).")); }, 15000);
+    function cleanup(){ clearTimeout(timer); delete window[cb]; sc.remove(); }
+    window[cb] = res => { cleanup(); resolve(res); };
+    sc.onerror = () => { cleanup(); reject(new Error("Script Google non raggiungibile.")); };
+    sc.src = MERCATO_SCRIPT_URL + "?" + Object.keys(params).map(k => k + "=" + encodeURIComponent(params[k])).concat("callback=" + cb).join("&");
+    document.head.appendChild(sc);
+  });
+}
+
+function escMk(t){ return String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+async function caricaMercato(){
+  if(!classificaData){ showStatus("status-mercato","❌ Classifica non caricata. Ricarica la pagina.","error"); return; }
+  const btn = document.getElementById("mercato-load-btn"); btn.disabled = true;
+  try {
+    const res = await mercatoJsonp({action:"mercato_elenco"});
+    mercatoRichieste = (res && res.richieste) || [];
+    renderMercato();
+    showStatus("status-mercato", mercatoRichieste.length ? `✅ ${mercatoRichieste.length} richieste trovate.` : "Nessuna richiesta di mercato per ora.", "success");
+  } catch(e){
+    showStatus("status-mercato","❌ " + e.message + " (lo script Google va aggiornato con la versione col mercato e pubblicato come nuova versione).","error");
+  } finally { btn.disabled = false; }
+}
+
+function renderMercato(){
+  const fatte = classificaData._mercatoApplicato || [];
+  document.getElementById("mercato-lista").innerHTML = mercatoRichieste.map((r,i) => {
+    const gia = fatte.includes(r.id);
+    return `<div class="edit-row" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div class="edit-name" style="min-width:160px;">${escMk(r.team)}</div>
+      <div class="edit-detail" style="flex:1;">${escMk(r.data)} · esce: <strong>${r.esce.map(escMk).join(", ")}</strong> → entra: <strong>${r.entra.map(escMk).join(", ")}</strong></div>
+      ${gia ? '<span class="bonus-pill pill-green">già applicato</span>' : `<button class="btn btn-primary" onclick="applicaMercato(${i})">✅ Applica</button>`}
+    </div>`;
+  }).join("");
+}
+
+async function applicaMercato(i){
+  const r = mercatoRichieste[i];
+  if(!r || !classificaData) return;
+  if(!Array.isArray(classificaData._mercatoApplicato)) classificaData._mercatoApplicato = [];
+  if(classificaData._mercatoApplicato.includes(r.id)){ showStatus("status-mercato","Richiesta già applicata.","error"); return; }
+  const team = classificaData.classifica.find(t => t.team === r.team);
+  if(!team){ showStatus("status-mercato",`❌ Squadra "${r.team}" non trovata in classifica.`,"error"); return; }
+  const attivi = team.atleti.filter(a => !a.svincolato);
+  const mancano = r.esce.filter(n => !attivi.some(a => a.nome === n));
+  const doppi = r.entra.filter(n => attivi.some(a => a.nome === n));
+  if(mancano.length || doppi.length){
+    showStatus("status-mercato",`❌ ${r.team}: ${mancano.length ? "non in squadra: " + mancano.join(", ") : ""} ${doppi.length ? "già in squadra: " + doppi.join(", ") : ""}`,"error"); return;
+  }
+  // Gare già pubblicate dopo il giorno del cambio: il nuovo atleta non può riceverne i punti in automatico
+  const lim = parseDataGara(r.data);
+  const dopo = (classificaData._garePubblicate || []).filter(g => { const d = parseDataGara(g.data); return d && lim && d.getTime() > lim.getTime(); });
+  if(dopo.length && !confirm(`Attenzione: sono già state pubblicate gare successive al ${r.data} (${dopo.map(g => g.gara).join(", ")}). Il nuovo atleta non riceverà i loro punti in automatico e quelli dell'atleta svincolato dopo il cambio verranno tolti. Procedere?`)) return;
+
+  r.esce.forEach(n => {
+    const a = attivi.find(x => x.nome === n);
+    a.svincolato = true; a.fino = r.data;
+    if(Array.isArray(a.dettaglio)) a.dettaglio = a.dettaglio.filter(d => {
+      if(d.tipo === "fedelta") return true;
+      const dd = parseDataGara(d.data);
+      return !(dd && lim && dd.getTime() > lim.getTime());
+    });
+  });
+  r.entra.forEach(n => team.atleti.push({nome:n, pts:0, dettaglio:[], dal:r.data}));
+  classificaData._mercatoApplicato.push(r.id);
+  ricalcolaClassificaCompleta();
+  try {
+    await salvaClassificaMercato(`🔁 Mercato: ${r.team}`);
+    showStatus("status-mercato",`✅ Cambio applicato e pubblicato per ${r.team}.`,"success");
+  } catch(e){
+    showStatus("status-mercato",`❌ Cambio applicato qui ma NON pubblicato: ${e.message}. Ricarica la pagina e riprova.`,"error");
+  }
+  renderMercato();
+}
+
+async function salvaClassificaMercato(messaggio){
+  const token = "server"; // il token vero sta su Vercel, non nel browser
+  const shaResp = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${GITHUB_FILE}`,{
+    headers:{"Authorization":`token ${token}`,"Accept":"application/vnd.github.v3+json"}
+  });
+  const shaData = await shaResp.json();
+  if(!shaData.sha) throw new Error("File non trovato nel repo GitHub.");
+  const bytes = new TextEncoder().encode(JSON.stringify(classificaData, null, 2));
+  const content = btoa(Array.from(bytes).map(b => String.fromCharCode(b)).join(''));
+  const putResp = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${GITHUB_FILE}`,{
+    method:"PUT",
+    headers:{"Authorization":`token ${token}`,"Accept":"application/vnd.github.v3+json","Content-Type":"application/json"},
+    body:JSON.stringify({message:messaggio, content, sha: shaData.sha})
+  });
+  const putData = await putResp.json();
+  if(!putData.content) throw new Error(putData.message || "Errore salvataggio");
+}
+
 async function publishResults(){
   const token = "server"; // il token vero sta su Vercel, non nel browser
   if(!token){
