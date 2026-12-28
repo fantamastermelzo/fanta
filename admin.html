@@ -1416,8 +1416,30 @@ function parseResults(text, filename){
     if(currentTeam.status === "SQ") malus.push(`Squalifica ${PTS.squalifica}`);
     if(currentTeam.status === "NP") malus.push(`Non partito (NP) ${PTS.squalifica}`);
 
+    // Record sociale del primo frazionista: stile libero (staffette SL) o dorso (staffette mista/misti), tempo della prima frazione
+    let primoRec = null; // {nome, pts, label}
+    if(!nonValido && currentTeam.primoTempo && currentTeam.primoMatched){
+      const m = (staffettaSpecialty||"").match(/^4X(\d+)(SL|MX)$/);
+      const codice = m ? (m[1] + (m[2]==="SL" ? "SL" : "DO")) : null;
+      const rigaPrimo = (currentTeam.athletesMatched.find(x => x.atleta.orig === currentTeam.primoMatched.orig) || {}).line || "";
+      const cm0 = rigaPrimo.match(/\b(\d{2})([MF])\b/);
+      const sec1 = timeToSeconds(currentTeam.primoTempo);
+      if(codice && cm0 && sec1 != null){
+        const cat1 = (cm0[1] === "20") ? "U25" : "M"+cm0[1];
+        const gen1 = cm0[2]==="F" ? "donne" : "uomini";
+        const chk = checkRecordClub(codice, gen1, cat1, sec1);
+        if(chk.ptsRecord > 0){
+          primoRec = {nome: currentTeam.primoMatched.orig, pts: chk.ptsRecord, label: chk.labelRecord + " (1ª frazione " + codice + " " + currentTeam.primoTempo + ")"};
+          chk.proposte.forEach(p => proposteRecord.push({...p, atleta: currentTeam.primoMatched.orig, tempo: currentTeam.primoTempo}));
+        }
+      }
+    }
+
     currentTeam.athletesMatched.forEach(({atleta, line}) => {
       const cm = line.match(/\b(\d{2})([MF])\b/);
+      const ePrimo = primoRec && primoRec.nome === atleta.orig;
+      const ptsRecordA = ptsRecord + (ePrimo ? primoRec.pts : 0);
+      const bonusA = ePrimo ? bonus.concat(["🏆 " + primoRec.label]) : bonus;
       trovati.push({
         nome: atleta.orig,
         pos: currentTeam.pos,
@@ -1427,9 +1449,10 @@ function parseResults(text, filename){
         isSQ: currentTeam.status === "SQ",
         isNP: currentTeam.status === "NP",
         isStaffetta: true,
-        ptsBase, ptsPodio: 0, ptsRecord, ptsMalus, ptsFin: 0,
-        ptsTot, labelRecord,
-        bonus, malus
+        ptsBase, ptsPodio: 0, ptsRecord: ptsRecordA, ptsMalus, ptsFin: 0,
+        ptsTot: Math.round((ptsTot + (ePrimo ? primoRec.pts : 0))*10)/10,
+        labelRecord: ePrimo ? primoRec.label : labelRecord,
+        bonus: bonusA, malus
       });
     });
     currentTeam = null;
@@ -1460,6 +1483,8 @@ function parseResults(text, filename){
         currentTeam = {
           isMelzo, status, pos, arrivo,
           arrivoSeconds: arrivo ? timeToSeconds(arrivo) : null,
+          primoTempo: (status === "ok" && tempi && tempi.length >= 2) ? tempi[0] : null,
+          righeAtleta: 0, primoMatched: null,
           catCode, athletesMatched: []
         };
         continue;
@@ -1469,6 +1494,8 @@ function parseResults(text, filename){
         const looksLikeAthleteRow = /\b\d{4}\s+\d{2}[MF]\b/.test(line);
         if(looksLikeAthleteRow){
           const matched = matchAtletaInLine(line, atletiLower);
+          if(currentTeam.righeAtleta === 0) currentTeam.primoMatched = matched || null;
+          currentTeam.righeAtleta++;
           if(matched && !currentTeam.athletesMatched.find(a => a.atleta.orig === matched.orig)){
             currentTeam.athletesMatched.push({atleta: matched, line});
             consumedLines.add(i);
