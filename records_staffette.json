@@ -1,0 +1,557 @@
+{
+ "4X100MX": {
+  "donne": {
+   "assoluto": {
+    "atleti": [
+     "LUCCHINI FRANCESCA",
+     "ROVIDA MARIA CRISTINA",
+     "SOMIGLIANA ANNA",
+     "SCALA SANDRA"
+    ],
+    "tempo": "00:06:17.34",
+    "secondi": 377.34,
+    "data": "2019-03-24"
+   },
+   "categorie": {
+    "160-199": {
+     "atleti": [
+      "LUCCHINI FRANCESCA",
+      "ROVIDA MARIA CRISTINA",
+      "SOMIGLIANA ANNA",
+      "SCALA SANDRA"
+     ],
+     "tempo": "00:06:17.34",
+     "secondi": 377.34,
+     "data": "2019-03-24"
+    }
+   }
+  },
+  "uomini": {
+   "assoluto": {
+    "atleti": [
+     "SALOMONE ROBERTO",
+     "ZUCCARDI MERLI GIANLUIGI",
+     "BROCCOLINO MARCO",
+     "ROSSI RAOUL"
+    ],
+    "tempo": "00:06:43.87",
+    "secondi": 403.87,
+    "data": "2019-03-24"
+   },
+   "categorie": {
+    "240-279": {
+     "atleti": [
+      "SALOMONE ROBERTO",
+      "ZUCCARDI MERLI GIANLUIGI",
+      "BROCCOLINO MARCO",
+      "ROSSI RAOUL"
+     ],
+     "tempo": "00:06:43.87",
+     "secondi": 403.87,
+     "data": "2019-03-24"
+    }
+   }
+  }
+ },
+ "4X50MX": {
+  "donne": {
+   "assoluto": {
+    "atleti": [
+     "PITALIERI FRANCESCA",
+     "BROCCOLINO SUSANNA",
+     "BOTTARI SELENE",
+     "GALIANO ILARIA"
+    ],
+    "tempo": "00:02:05.22",
+    "secondi": 125.22,
+    "data": "2024-02-11"
+   },
+   "categorie": {
+    "100-119": {
+     "atleti": [
+      "PITALIERI FRANCESCA",
+      "BROCCOLINO SUSANNA",
+      "BOTTARI SELENE",
+      "GALIANO ILARIA"
+     ],
+     "tempo": "00:02:08.43",
+     "secondi": 128.43,
+     "data": "2023-11-19"
+    },
+    "120-159": {
+     "atleti": [
+      "PITALIERI FRANCESCA",
+      "BROCCOLINO SUSANNA",
+      "BOTTARI SELENE",
+      "GALIANO ILARIA"
+     ],
+     "tempo": "00:02:05.22",
+     "secondi": 125.22,
+     "data": "2024-02-11"
+    },
+    "160-199": {
+     "atleti": [
+      "BROCCOLINO SUSANNA",
+      "MARTELLI DARIA",
+      "BOTTARI SELENE",
+      "BRAMBILLA CECILIA"
+     ],
+     "tempo": "00:02:25.34",
+     "secondi": 145.34,
+     "data": "2023-02-12"
+    },
+    "200-239": {
+     "atleti": [
+      "FERRI BARBARA",
+      "ROVIDA MARIA CRISTINA",
+      "SOMIGLIANA ANNA",
+      "MIGLIAZZA ANNA"
+     ],
+     "tempo": "00:02:36.06",
+     "secondi": 156.06,
+     "data": "2017-02-12"
+    },
+    "240-279": {
+     "atleti": [
+      "DI BERNARDO FULVIA",
+      "FERRARI BRAVO CRISTINA",
+      "SOMIGLIANA ANNA",
+      "ROVIDA MARIA CRISTINA"
+     ],
+     "tempo": "00:02:57.19",
+     "secondi": 177.19,
+     "data": "2024-02-11"
+    }
+   }
+  },
+  "uomini": {
+   "assoluto": {
+    "atleti": [
+     "SINIGAGLIA LUCA",
+     "VASSURA EDOARDO",
+     "POMERO VITTORIO",
+     "ZERLETTI IVAN"
+    ],
+    "tempo": "00:01:54.07",
+    "secondi": 114.07,
+    "data": "2024-02-11"
+   },
+   "categorie": {
+    "100-119": {
+     "atleti": [
+      "SINIGAGLIA LUCA",
+      "VASSURA EDOARDO",
+      "POMERO VITTORIO",
+      "ZERLETTI IVAN"
+     ],
+     "tempo": "00:01:54.07",
+     "secondi": 114.07,
+     "data": "2024-02-11"
+    },
+    "120-159": {
+     "atleti": [
+      "TAVECCHIA GIOVANNI AMEDEO",
+      "IACOBONE STEFANO",
+      "BROCCOLINO FILIPPO MARIA",
+      "CONCER PAOLO"
+     ],
+     "tempo": "00:01:54.57",
+     "secondi": 114.57,
+     "data": "2018-02-11"
+    },
+    "160-199": {
+     "atleti": [
+      "DE LUCIA  ROBERTO",
+      "ABRUSCI DOMENICO",
+      "RIPAMONTI DAVIDE",
+      "CONCER PAOLO"
+     ],
+     "tempo": "00:02:00.52",
+     "secondi": 120.52,
+     "data": "2015-02-08"
+    },
+    "200-239": {
+     "atleti": [
+      "ASTOLFI LUCA",
+      "ROMANO GIUSEPPE",
+      "RIPAMONTI DAVIDE",
+      "SOMIGLIANA UGO"
+     ],
+     "tempo": "00:02:07.12",
+     "secondi": 127.12,
+     "data": "2017-02-12"
+    },
+    "240-279": {
+     "atleti": [
+      "SALOMONE ROBERTO",
+      "ROMANO GIUSEPPE",
+      "SOMIGLIANA UGO",
+      "CRESPI ENRICO PAOLO"
+     ],
+     "tempo": "00:02:21.27",
+     "secondi": 141.27,
+     "data": "2026-02-08"
+    },
+    "280-319": {
+     "atleti": [
+      "BOVE GIUSEPPE",
+      "AZIN CLAUDIO",
+      "FACCHINETTI PIERPAOLO",
+      "JACAZIO GIOVANNI"
+     ],
+     "tempo": "00:02:40.51",
+     "secondi": 160.51,
+     "data": "2020-02-08"
+    }
+   }
+  },
+  "miststaffette": {
+   "assoluto": {
+    "atleti": [
+     "SINIGAGLIA LUCA",
+     "BROCCOLINO SUSANNA",
+     "VASSURA EDOARDO",
+     "PITALIERI FRANCESCA"
+    ],
+    "tempo": "00:01:58.95",
+    "secondi": 118.95,
+    "data": "2023-12-17"
+   },
+   "categorie": {
+    "100-119": {
+     "atleti": [
+      "SINIGAGLIA LUCA",
+      "BROCCOLINO SUSANNA",
+      "VASSURA EDOARDO",
+      "PITALIERI FRANCESCA"
+     ],
+     "tempo": "00:01:58.95",
+     "secondi": 118.95,
+     "data": "2023-12-17"
+    },
+    "120-159": {
+     "atleti": [
+      "SINIGAGLIA LUCA",
+      "GALIANO ILARIA",
+      "PITALIERI FRANCESCA",
+      "VASSURA EDOARDO"
+     ],
+     "tempo": "00:02:01.29",
+     "secondi": 121.29,
+     "data": "2026-12-20"
+    },
+    "160-199": {
+     "atleti": [
+      "BROCCOLINO SUSANNA",
+      "SPERANDIO DARIO",
+      "RAVIOLA TOMASO",
+      "BOTTARI SELENE"
+     ],
+     "tempo": "00:02:06.71",
+     "secondi": 126.71,
+     "data": "2026-12-20"
+    },
+    "200-239": {
+     "atleti": [
+      "FERRI BARBARA",
+      "ROMANO GIUSEPPE",
+      "CAMPARI FULVIO",
+      "MIGLIAZZA ANNA"
+     ],
+     "tempo": "00:02:20.71",
+     "secondi": 140.71,
+     "data": "2017-02-12"
+    },
+    "240-279": {
+     "atleti": [
+      "SOMIGLIANA ANNA",
+      "ROMANO GIUSEPPE",
+      "SOMIGLIANA UGO",
+      "MIGLIAZZA ANNA"
+     ],
+     "tempo": "00:02:30.62",
+     "secondi": 150.62,
+     "data": "2025-02-16"
+    },
+    "280-319": {
+     "atleti": [
+      "DI BERNARDO FULVIA",
+      "FLORIS CRISTINA",
+      "ZERBO ARCANGELO",
+      "NERI UMBERTO"
+     ],
+     "tempo": "00:03:07.96",
+     "secondi": 187.96,
+     "data": "2026-02-08"
+    },
+    "80-99": {
+     "atleti": [
+      "PIROLA ANNA",
+      "COLOMBO LUCIA",
+      "PARISI MATTEO",
+      "ALESSANDRELLO FEDERICO"
+     ],
+     "tempo": "00:02:48.32",
+     "secondi": 168.32,
+     "data": "2024-02-11"
+    }
+   }
+  }
+ },
+ "4X50SL": {
+  "donne": {
+   "assoluto": {
+    "atleti": [
+     "PITALIERI FRANCESCA",
+     "GALIANO ILARIA",
+     "BOTTARI SELENE",
+     "BROCCOLINO SUSANNA"
+    ],
+    "tempo": "00:01:52.01",
+    "secondi": 112.01,
+    "data": "2024-02-11"
+   },
+   "categorie": {
+    "100-119": {
+     "atleti": [
+      "PITALIERI FRANCESCA",
+      "GALIANO ILARIA",
+      "BOTTARI SELENE",
+      "BROCCOLINO SUSANNA"
+     ],
+     "tempo": "00:01:54.50",
+     "secondi": 114.5,
+     "data": "2023-11-19"
+    },
+    "120-159": {
+     "atleti": [
+      "PITALIERI FRANCESCA",
+      "GALIANO ILARIA",
+      "BOTTARI SELENE",
+      "BROCCOLINO SUSANNA"
+     ],
+     "tempo": "00:01:52.01",
+     "secondi": 112.01,
+     "data": "2024-02-11"
+    },
+    "160-199": {
+     "atleti": [
+      "BOTTARI SELENE",
+      "BROCCOLINO SUSANNA",
+      "SOMIGLIANA ANNA",
+      "BRAMBILLA CECILIA"
+     ],
+     "tempo": "00:02:06.40",
+     "secondi": 126.4,
+     "data": "2023-02-12"
+    },
+    "200-239": {
+     "atleti": [
+      "SOMIGLIANA ANNA",
+      "MIGLIAZZA ANNA",
+      "MARTELLI DARIA",
+      "ROVIDA MARIA CRISTINA"
+     ],
+     "tempo": "00:02:24.99",
+     "secondi": 144.99,
+     "data": "2017-12-17"
+    },
+    "240-279": {
+     "atleti": [
+      "SOMIGLIANA ANNA",
+      "DOSSENA FABIANA",
+      "MIGLIAZZA ANNA",
+      "FLORIS CRISTINA"
+     ],
+     "tempo": "00:02:33.11",
+     "secondi": 153.11,
+     "data": "2026-02-08"
+    }
+   }
+  },
+  "uomini": {
+   "assoluto": {
+    "atleti": [
+     "POMERO VITTORIO",
+     "CESARINI ANDREA",
+     "VASSURA EDOARDO",
+     "SINIGAGLIA LUCA"
+    ],
+    "tempo": "00:01:39.63",
+    "secondi": 99.63,
+    "data": "2025-02-16"
+   },
+   "categorie": {
+    "100-119": {
+     "atleti": [
+      "BOTTARI JACOPO",
+      "IACOBONE STEFANO",
+      "BROCCOLINO FILIPPO",
+      "GARRAFFA FABRIZIO"
+     ],
+     "tempo": "00:01:43.40",
+     "secondi": 103.4,
+     "data": "2017-02-12"
+    },
+    "120-159": {
+     "atleti": [
+      "POMERO VITTORIO",
+      "CESARINI ANDREA",
+      "VASSURA EDOARDO",
+      "SINIGAGLIA LUCA"
+     ],
+     "tempo": "00:01:39.63",
+     "secondi": 99.63,
+     "data": "2025-02-16"
+    },
+    "160-199": {
+     "atleti": [
+      "CONCER PAOLO",
+      "SOMIGLIANA UGO",
+      "RIPAMONTI DAVIDE",
+      "BOTTARI  JACOPO"
+     ],
+     "tempo": "00:01:47.31",
+     "secondi": 107.31,
+     "data": "2014-05-18"
+    },
+    "200-239": {
+     "atleti": [
+      "SOMIGLIANA UGO",
+      "ASTOLFI LUCA",
+      "RIPAMONTI DAVIDE",
+      "CAMPARI FULVIO"
+     ],
+     "tempo": "00:01:51.56",
+     "secondi": 111.56,
+     "data": "2017-02-12"
+    },
+    "240-279": {
+     "atleti": [
+      "SOMIGLIANA UGO",
+      "CRESPI ENRICO PAOLO",
+      "SALOMONE ROBERTO",
+      "BOTTARI CIRO"
+     ],
+     "tempo": "00:01:58.48",
+     "secondi": 118.48,
+     "data": "2024-02-11"
+    },
+    "280-319": {
+     "atleti": [
+      "ZERBO ARCANGELO",
+      "BROCCOLINO MARCO",
+      "BOTTARI GIUSEPPE",
+      "NERI UMBERTO"
+     ],
+     "tempo": "00:02:24.67",
+     "secondi": 144.67,
+     "data": "2025-02-16"
+    },
+    "320-359": {
+     "atleti": [
+      "NERI UMBERTO",
+      "AZIN CLAUDIO",
+      "JACAZIO GIOVANNI",
+      "MERCATI GHERARDO"
+     ],
+     "tempo": "00:02:56.40",
+     "secondi": 176.4,
+     "data": "2026-03-22"
+    }
+   }
+  },
+  "miststaffette": {
+   "assoluto": {
+    "atleti": [
+     "POMERO VITTORIO",
+     "VASSURA EDOARDO",
+     "BOTTARI SELENE",
+     "BROCCOLINO SUSANNA"
+    ],
+    "tempo": "00:01:45.12",
+    "secondi": 105.12,
+    "data": "2024-02-11"
+   },
+   "categorie": {
+    "100-119": {
+     "atleti": [
+      "SINIGAGLIA LUCA",
+      "POMERO VITTORIO",
+      "PITALIERI FRANCESCA",
+      "GALIANO ILARIA"
+     ],
+     "tempo": "00:01:45.39",
+     "secondi": 105.39,
+     "data": "2025-02-16"
+    },
+    "120-159": {
+     "atleti": [
+      "POMERO VITTORIO",
+      "VASSURA EDOARDO",
+      "BOTTARI SELENE",
+      "BROCCOLINO SUSANNA"
+     ],
+     "tempo": "00:01:45.12",
+     "secondi": 105.12,
+     "data": "2024-02-11"
+    },
+    "160-199": {
+     "atleti": [
+      "BOTTARI JACOPO",
+      "RAVIOLA TOMASO",
+      "SENA LUCIA",
+      "BOTTARI SELENE"
+     ],
+     "tempo": "00:01:51.44",
+     "secondi": 111.44,
+     "data": "2026-12-20"
+    },
+    "200-239": {
+     "atleti": [
+      "SOMIGLIANA UGO",
+      "BROCCOLINO SUSANNA",
+      "BRAMBILLA MAURO",
+      "SOMIGLIANA ANNA"
+     ],
+     "tempo": "00:02:01.97",
+     "secondi": 121.97,
+     "data": "2023-12-16"
+    },
+    "240-279": {
+     "atleti": [
+      "SOMIGLIANA UGO",
+      "CRESPI ENRICO PAOLO",
+      "SOMIGLIANA ANNA",
+      "ROVIDA MARIA CRISTINA"
+     ],
+     "tempo": "00:02:10.94",
+     "secondi": 130.94,
+     "data": "2024-02-11"
+    },
+    "280-319": {
+     "atleti": [
+      "ZERBO ARCANGELO",
+      "ROVIDA MARIA CRISTINA",
+      "JACAZIO GIOVANNI",
+      "PANDOLFI MARIA"
+     ],
+     "tempo": "00:02:41.09",
+     "secondi": 161.09,
+     "data": "2025-02-16"
+    },
+    "80-99": {
+     "atleti": [
+      "ALESSANDRELLO FEDERICO",
+      "PARISI MATTEO",
+      "COLOMBO LUCIA",
+      "PIROLA ANNA"
+     ],
+     "tempo": "00:02:20.55",
+     "secondi": 140.55,
+     "data": "2024-02-11"
+    }
+   }
+  }
+ }
+}
